@@ -1,0 +1,680 @@
+/* hp-theme.css — KUMPAS Harry Potter Theme */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --hp-parchment:   #f5e6c8;
+  --hp-parchment-dk:#e8d5a3;
+  --hp-ink:         #2c1810;
+  --hp-gold:        #d4af37;
+  --hp-gold-light:  #f0cc5a;
+  --hp-dark:        #1a0e05;
+  --hp-stone:       #8b7355;
+  --hp-magic:       #7c4daa;
+  --hp-border:      #6b4c1e;
+
+  /* House colors */
+  --gryffindor-primary: #740001;
+  --gryffindor-accent:  #D3A625;
+  --slytherin-primary:  #1A472A;
+  --slytherin-accent:   #AAAAAA;
+  --hufflepuff-primary: #ECB939;
+  --hufflepuff-accent:  #372E29;
+  --ravenclaw-primary:  #0E1A40;
+  --ravenclaw-accent:   #946B2D;
+
+  --nav-height: 68px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  font-family: 'Crimson Text', Georgia, serif;
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body / Background ──────────────────────────────────────── */
+.hp-body {
+  min-height: 100vh;
+  background-color: #12090a;
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(116,0,1,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 90%, rgba(14,26,64,0.2) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  color: var(--hp-parchment);
+  overflow-x: hidden;
+}
+
+/* ── Particles ──────────────────────────────────────────────── */
+.particles {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--hp-gold);
+  opacity: 0;
+  animation: float-up 8s ease-in var(--delay) infinite;
+}
+@keyframes float-up {
+  0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ── Navigation ─────────────────────────────────────────────── */
+.hp-nav {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-height);
+  background: rgba(10, 5, 2, 0.92);
+  border-bottom: 1px solid var(--hp-gold);
+  backdrop-filter: blur(12px);
+}
+.hp-nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  height: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px;
+}
+.hp-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: var(--hp-gold);
+}
+.logo-crest { font-size: 24px; }
+.logo-text  {
+  font-family: 'MedievalSharp', serif;
+  font-size: 22px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(212,175,55,0.5);
+}
+.hp-nav-links {
+  display: flex; align-items: center; gap: 20px;
+}
+.nav-link {
+  color: var(--hp-parchment-dk);
+  text-decoration: none;
+  font-size: 15px;
+  font-style: italic;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: var(--hp-gold); }
+.nav-user {
+  display: flex; align-items: center; gap: 12px;
+}
+.nav-username {
+  font-size: 14px;
+  color: var(--hp-parchment-dk);
+  font-style: italic;
+}
+
+/* Buttons */
+.btn-primary {
+  padding: 8px 18px;
+  background: var(--hp-gold);
+  color: var(--hp-dark);
+  border: none; border-radius: var(--radius-sm);
+  font-family: 'Crimson Text', serif;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-primary:hover { background: var(--hp-gold-light); transform: translateY(-1px); }
+
+.btn-ghost {
+  padding: 8px 18px;
+  background: transparent;
+  color: var(--hp-parchment);
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: var(--radius-sm);
+  font-family: 'Crimson Text', serif;
+  font-size: 15px; font-style: italic;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-ghost:hover { border-color: var(--hp-gold); color: var(--hp-gold); }
+
+/* ── House Badges ────────────────────────────────────────────── */
+.house-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.house-badge.gryffindor { background: var(--gryffindor-primary); color: var(--gryffindor-accent); border: 1px solid var(--gryffindor-accent); }
+.house-badge.slytherin  { background: var(--slytherin-primary);  color: var(--slytherin-accent);  border: 1px solid var(--slytherin-accent); }
+.house-badge.hufflepuff { background: var(--hufflepuff-primary); color: var(--hufflepuff-accent); border: 1px solid var(--hufflepuff-accent); }
+.house-badge.ravenclaw  { background: var(--ravenclaw-primary);  color: var(--ravenclaw-accent);  border: 1px solid var(--ravenclaw-accent); }
+
+/* ── Main ────────────────────────────────────────────────────── */
+.hp-main { position: relative; z-index: 1; min-height: calc(100vh - var(--nav-height) - 80px); }
+
+/* ── Parchment Cards ─────────────────────────────────────────── */
+.parchment-card {
+  background: linear-gradient(135deg, #f5e6c8 0%, #e8d5a3 50%, #f0d9a5 100%);
+  border: 2px solid var(--hp-border);
+  border-radius: var(--radius-md);
+  color: var(--hp-ink);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+.parchment-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23p)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.section-title {
+  font-family: 'MedievalSharp', serif;
+  font-size: 28px;
+  color: var(--hp-gold);
+  text-shadow: 0 0 30px rgba(212,175,55,0.4);
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.section-subtitle {
+  font-style: italic;
+  color: var(--hp-parchment-dk);
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+
+/* ── Forms ───────────────────────────────────────────────────── */
+.hp-form-group {
+  margin-bottom: 20px;
+}
+.hp-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6b4c1e;
+  margin-bottom: 6px;
+}
+.hp-input {
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(255,255,255,0.5);
+  border: 1px solid #c4a46b;
+  border-radius: var(--radius-sm);
+  font-family: 'Crimson Text', serif;
+  font-size: 16px;
+  color: var(--hp-ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+.hp-input:focus {
+  border-color: var(--hp-gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.15);
+}
+.hp-input::placeholder { color: #a0826d; font-style: italic; }
+
+.hp-btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--hp-ink);
+  color: var(--hp-gold);
+  border: 2px solid var(--hp-gold);
+  border-radius: var(--radius-sm);
+  font-family: 'MedievalSharp', serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.hp-btn-submit:hover {
+  background: var(--hp-gold);
+  color: var(--hp-dark);
+  box-shadow: 0 0 20px rgba(212,175,55,0.4);
+}
+
+/* ── House Selection (Sorting Hat page) ──────────────────────── */
+.houses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+.house-card {
+  padding: 20px;
+  border: 2px solid;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.house-card:hover { transform: translateY(-4px); }
+.house-card.gryffindor { border-color: var(--gryffindor-accent); background: linear-gradient(135deg, rgba(116,0,1,0.9), rgba(80,0,0,0.95)); }
+.house-card.slytherin  { border-color: var(--slytherin-accent);  background: linear-gradient(135deg, rgba(26,71,42,0.9), rgba(10,40,20,0.95)); }
+.house-card.hufflepuff { border-color: var(--hufflepuff-primary); background: linear-gradient(135deg, rgba(54,42,0,0.9), rgba(40,30,0,0.95)); }
+.house-card.ravenclaw  { border-color: var(--ravenclaw-accent);  background: linear-gradient(135deg, rgba(14,26,64,0.9), rgba(8,15,40,0.95)); }
+.house-card:hover { box-shadow: 0 8px 32px rgba(212,175,55,0.3); }
+.house-card-name { font-family: 'MedievalSharp', serif; font-size: 18px; color: var(--hp-gold); }
+.house-card-traits { font-size: 12px; font-style: italic; margin-top: 6px; opacity: 0.8; }
+.house-emoji { font-size: 36px; margin-bottom: 8px; }
+
+/* ── Chat Room ───────────────────────────────────────────────── */
+.chat-container {
+  display: flex;
+  height: calc(100vh - var(--nav-height));
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  gap: 20px;
+}
+.chat-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 20px 0;
+}
+.chat-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  min-width: 0;
+}
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(0,0,0,0.3);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+  scroll-behavior: smooth;
+}
+.chat-messages::-webkit-scrollbar { width: 6px; }
+.chat-messages::-webkit-scrollbar-track { background: transparent; }
+.chat-messages::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 3px; }
+
+.chat-msg {
+  display: flex;
+  gap: 10px;
+  animation: msg-in 0.3s ease;
+}
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.chat-msg-mine { flex-direction: row-reverse; }
+.msg-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--hp-gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700;
+  color: var(--hp-dark);
+  flex-shrink: 0;
+  border: 2px solid rgba(212,175,55,0.4);
+}
+.msg-bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.chat-msg-mine .msg-bubble {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.3);
+}
+.msg-name {
+  font-size: 12px;
+  color: var(--hp-gold);
+  font-style: italic;
+  margin-bottom: 3px;
+}
+.msg-time {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 4px;
+}
+.chat-input-row {
+  display: flex; gap: 10px; align-items: flex-end;
+}
+.chat-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: var(--radius-md);
+  font-family: 'Crimson Text', serif;
+  font-size: 16px;
+  color: var(--hp-parchment);
+  resize: none;
+  outline: none;
+  max-height: 120px;
+  overflow-y: auto;
+  transition: border-color 0.2s;
+}
+.chat-input:focus { border-color: var(--hp-gold); }
+.chat-input::placeholder { color: rgba(245,230,200,0.3); font-style: italic; }
+.chat-send-btn {
+  padding: 12px 18px;
+  background: var(--hp-gold);
+  color: var(--hp-dark);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.chat-send-btn:hover { background: var(--hp-gold-light); transform: scale(1.05); }
+
+.sidebar-title {
+  font-family: 'MedievalSharp', serif;
+  font-size: 14px;
+  color: var(--hp-gold);
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+}
+.member-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--hp-parchment-dk);
+}
+.member-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+}
+
+/* House chat room headers */
+.chat-room-header {
+  padding: 16px 0;
+  margin-bottom: 4px;
+}
+.house-room-title {
+  font-family: 'MedievalSharp', serif;
+  font-size: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.house-room-title.gryffindor { color: var(--gryffindor-accent); }
+.house-room-title.slytherin  { color: var(--slytherin-accent); }
+.house-room-title.hufflepuff { color: var(--hufflepuff-primary); }
+.house-room-title.ravenclaw  { color: var(--ravenclaw-accent); }
+
+/* ── Chatbot FAB & Widget ─────────────────────────────────────── */
+.chatbot-fab {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 200;
+}
+.fab-btn {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #4a1a8a, #2d0d5a);
+  color: var(--hp-gold);
+  border: 2px solid var(--hp-gold);
+  border-radius: 50px;
+  font-family: 'MedievalSharp', serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(74,26,138,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fab-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(74,26,138,0.7);
+}
+.fab-icon { font-size: 18px; }
+
+.chatbot-drawer {
+  position: fixed;
+  bottom: 96px; right: 28px;
+  width: 380px;
+  height: 520px;
+  background: linear-gradient(180deg, #0d0820 0%, #150b2e 100%);
+  border: 1px solid var(--hp-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(20px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.chatbot-drawer.open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+.chatbot-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.chatbot-orb { font-size: 28px; }
+.chatbot-title-text h4 {
+  font-family: 'MedievalSharp', serif;
+  color: var(--hp-gold);
+  font-size: 15px;
+}
+.chatbot-title-text p {
+  font-size: 12px;
+  color: rgba(245,230,200,0.5);
+  font-style: italic;
+}
+.chatbot-close {
+  margin-left: auto;
+  background: none; border: none;
+  color: rgba(245,230,200,0.5);
+  font-size: 20px; cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 50%;
+  transition: color 0.2s, background 0.2s;
+}
+.chatbot-close:hover { color: var(--hp-gold); background: rgba(255,255,255,0.05); }
+.chatbot-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+.chatbot-messages::-webkit-scrollbar { width: 4px; }
+.chatbot-messages::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.2); border-radius: 2px; }
+.bot-msg, .user-msg {
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 92%;
+}
+.bot-msg {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212,175,55,0.15);
+  color: var(--hp-parchment);
+  align-self: flex-start;
+}
+.user-msg {
+  background: rgba(124,77,170,0.25);
+  border: 1px solid rgba(124,77,170,0.4);
+  color: var(--hp-parchment);
+  align-self: flex-end;
+}
+.bot-typing {
+  display: flex; gap: 4px; align-items: center;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.1);
+  border-radius: var(--radius-md);
+  align-self: flex-start;
+}
+.typing-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--hp-gold);
+  animation: typing-bounce 1.2s ease infinite;
+}
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30%            { transform: translateY(-6px); }
+}
+.chatbot-input-row {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(212,175,55,0.15);
+  display: flex; gap: 8px;
+  flex-shrink: 0;
+}
+.chatbot-input {
+  flex: 1;
+  padding: 9px 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(212,175,55,0.25);
+  border-radius: 50px;
+  font-family: 'Crimson Text', serif;
+  font-size: 14px;
+  color: var(--hp-parchment);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.chatbot-input:focus { border-color: var(--hp-gold); }
+.chatbot-input::placeholder { color: rgba(245,230,200,0.3); font-style: italic; }
+.chatbot-send {
+  width: 36px; height: 36px;
+  background: var(--hp-magic);
+  border: 1px solid rgba(212,175,55,0.4);
+  border-radius: 50%;
+  color: var(--hp-gold);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.chatbot-send:hover { background: #9b5fc5; }
+
+/* ── Home Page ───────────────────────────────────────────────── */
+.hero {
+  text-align: center;
+  padding: 80px 24px 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.hero-lightning { font-size: 64px; animation: glow-pulse 3s ease infinite; }
+@keyframes glow-pulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(212,175,55,0.5); }
+  50%       { text-shadow: 0 0 60px rgba(212,175,55,0.9), 0 0 100px rgba(212,175,55,0.3); }
+}
+.hero-title {
+  font-family: 'MedievalSharp', serif;
+  font-size: clamp(36px, 6vw, 72px);
+  color: var(--hp-gold);
+  letter-spacing: 6px;
+  margin: 20px 0 8px;
+  text-shadow: 0 0 40px rgba(212,175,55,0.4);
+}
+.hero-subtitle {
+  font-size: 20px;
+  font-style: italic;
+  color: var(--hp-parchment-dk);
+  margin-bottom: 40px;
+  opacity: 0.8;
+}
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.hero-btn {
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-family: 'MedievalSharp', serif;
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--hp-gold);
+  transition: all 0.2s;
+}
+.hero-btn-primary {
+  background: var(--hp-gold);
+  color: var(--hp-dark);
+}
+.hero-btn-primary:hover { background: var(--hp-gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,175,55,0.4); }
+.hero-btn-secondary {
+  background: transparent;
+  color: var(--hp-gold);
+}
+.hero-btn-secondary:hover { background: rgba(212,175,55,0.1); transform: translateY(-2px); }
+
+.houses-showcase {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto 60px;
+  padding: 0 24px;
+}
+@media (max-width: 768px) {
+  .houses-showcase { grid-template-columns: repeat(2, 1fr); }
+  .houses-grid     { grid-template-columns: 1fr; }
+  .chatbot-drawer  { width: calc(100vw - 32px); right: 16px; }
+  .chat-container  { flex-direction: column; height: auto; }
+  .chat-sidebar    { width: 100%; }
+}
+
+.showcase-card {
+  padding: 24px 16px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid;
+  cursor: default;
+  transition: transform 0.2s;
+}
+.showcase-card:hover { transform: translateY(-4px); }
+.showcase-card.gryffindor { border-color: rgba(211,166,37,0.4); background: rgba(116,0,1,0.3); }
+.showcase-card.slytherin  { border-color: rgba(170,170,170,0.3); background: rgba(26,71,42,0.3); }
+.showcase-card.hufflepuff { border-color: rgba(236,185,57,0.4); background: rgba(55,46,41,0.3); }
+.showcase-card.ravenclaw  { border-color: rgba(148,107,45,0.4); background: rgba(14,26,64,0.3); }
+.showcase-icon { font-size: 40px; margin-bottom: 10px; }
+.showcase-name { font-family: 'MedievalSharp', serif; font-size: 16px; margin-bottom: 6px; }
+.showcase-name.gryffindor { color: var(--gryffindor-accent); }
+.showcase-name.slytherin  { color: var(--slytherin-accent); }
+.showcase-name.hufflepuff { color: var(--hufflepuff-primary); }
+.showcase-name.ravenclaw  { color: var(--ravenclaw-accent); }
+.showcase-traits { font-size: 12px; font-style: italic; color: rgba(245,230,200,0.6); }
+
+/* ── Footer ──────────────────────────────────────────────────── */
+.hp-footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(212,175,55,0.15);
+  position: relative; z-index: 1;
+}
+.footer-text { font-style: italic; color: rgba(245,230,200,0.4); font-size: 14px; }
+.footer-crest { color: var(--hp-gold); margin: 0 8px; opacity: 0.6; }
+
+/* ── Validation errors ───────────────────────────────────────── */
+.text-danger { color: #e74c3c; font-size: 13px; font-style: italic; display: block; margin-top: 4px; }
+.validation-summary-errors ul { list-style: none; padding: 8px 14px; background: rgba(231,76,60,0.15); border: 1px solid rgba(231,76,60,0.4); border-radius: var(--radius-sm); }

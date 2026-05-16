@@ -1,0 +1,82 @@
+@* Views/Account/SortingResult.cshtml *@
+@model Kumpas.Models.ViewModels.SortingHatViewModel
+@{
+  ViewData["Title"] = "You've Been Sorted!";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+  var house      = Model.AssignedHouse!.Value;
+  var houseInfo  = Kumpas.Models.HouseInfo.Details[house];
+  var houseIcons = new Dictionary<Kumpas.Models.House, string> {
+    [Kumpas.Models.House.Gryffindor] = "🦁",
+    [Kumpas.Models.House.Slytherin]  = "🐍",
+    [Kumpas.Models.House.Hufflepuff] = "🦡",
+    [Kumpas.Models.House.Ravenclaw]  = "🦅",
+  };
+}
+
+<style>
+  .result-container {
+    text-align: center; padding: 80px 24px;
+    max-width: 600px; margin: 0 auto;
+  }
+  .house-reveal {
+    font-size: 80px;
+    animation: reveal-pop 0.8s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+  @@keyframes reveal-pop {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg);   opacity: 1; }
+  }
+  .house-name-big {
+    font-family: 'MedievalSharp', serif;
+    font-size: clamp(36px, 8vw, 64px);
+    letter-spacing: 6px;
+    text-shadow: 0 0 40px currentColor;
+    margin: 16px 0 8px;
+    animation: name-glow 2s ease infinite alternate;
+  }
+  @@keyframes name-glow {
+    from { text-shadow: 0 0 20px currentColor; }
+    to   { text-shadow: 0 0 60px currentColor, 0 0 100px currentColor; }
+  }
+  .ceremony-msg {
+    font-size: 18px;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--hp-parchment-dk);
+    max-width: 480px;
+    margin: 24px auto;
+    padding: 20px;
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 12px;
+    background: rgba(0,0,0,0.2);
+  }
+</style>
+
+<div class="result-container">
+  <div style="font-size:60px; margin-bottom:20px; animation: hat-float 2s ease-in-out infinite;">🎩</div>
+
+  <p style="font-style:italic; color:var(--hp-parchment-dk); font-size:18px; margin-bottom:32px;">
+    Hmm... I see great things in you...
+  </p>
+
+  <div class="house-reveal">@houseIcons[house]</div>
+
+  <div class="house-name-big" style="color:@houseInfo.PrimaryColor">
+    @houseInfo.Name.ToUpper()!
+  </div>
+
+  @if (Model.IsRandom)
+  {
+    <div class="ceremony-msg">
+      "@((string)TempData["CeremonyMsg"]!)"
+    </div>
+  }
+
+  <p style="font-size:15px; font-style:italic; color:var(--hp-parchment-dk); margin:16px 0 32px;">
+    @houseInfo.Traits
+  </p>
+
+  <a href="/Chat/House" class="hero-btn hero-btn-primary" style="font-family:'MedievalSharp',serif; text-decoration:none; display:inline-block;">
+    Enter the Common Room →
+  </a>
+</div>

@@ -1,0 +1,136 @@
+@* Views/Account/SortingHat.cshtml *@
+@model Kumpas.Models.ViewModels.SortingHatViewModel
+@{
+  ViewData["Title"] = "The Sorting Ceremony";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+  .hat-container {
+    text-align: center;
+    padding: 60px 24px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .sorting-hat-emoji {
+    font-size: 96px;
+    display: block;
+    margin-bottom: 24px;
+    animation: hat-float 3s ease-in-out infinite;
+  }
+  @@keyframes hat-float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%       { transform: translateY(-12px) rotate(3deg); }
+  }
+  .house-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+  }
+  .house-choice-btn {
+    padding: 24px;
+    border: 2px solid;
+    border-radius: 16px;
+    cursor: pointer;
+    text-align: center;
+    background: none;
+    font-family: 'Crimson Text', serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+    color: var(--hp-parchment);
+  }
+  .house-choice-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(212,175,55,0.2);
+  }
+  .house-choice-btn.gryffindor { border-color: #D3A625; background: rgba(116,0,1,0.4); }
+  .house-choice-btn.slytherin  { border-color: #aaa;    background: rgba(26,71,42,0.4); }
+  .house-choice-btn.hufflepuff { border-color: #ECB939; background: rgba(55,46,41,0.4); }
+  .house-choice-btn.ravenclaw  { border-color: #946B2D; background: rgba(14,26,64,0.4); }
+  .choice-icon  { font-size: 42px; display:block; margin-bottom:10px; }
+  .choice-name  { font-family: 'MedievalSharp', serif; font-size: 18px; color: var(--hp-gold); }
+  .choice-traits { font-size: 13px; font-style: italic; margin-top:6px; opacity:0.7; }
+
+  .divider-or {
+    display: flex; align-items: center; gap: 16px;
+    margin: 32px 0;
+    color: rgba(245,230,200,0.4);
+    font-style: italic;
+  }
+  .divider-or::before, .divider-or::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(212,175,55,0.2);
+  }
+
+  .hat-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, #2d1b00, #4a2e00);
+    border: 2px solid var(--hp-gold);
+    border-radius: 12px;
+    color: var(--hp-gold);
+    font-family: 'MedievalSharp', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .hat-btn:hover {
+    background: linear-gradient(135deg, #4a2e00, #6b4200);
+    box-shadow: 0 0 30px rgba(212,175,55,0.4);
+  }
+</style>
+
+<div class="hat-container">
+  <span class="sorting-hat-emoji" aria-label="Sorting Hat">🎩</span>
+  <h1 class="section-title">The Sorting Ceremony</h1>
+  <p class="section-subtitle">
+    "The Sorting Hat takes your choice into account, you know."<br/>
+    <em style="font-size:13px; opacity:0.6;">— Albus Dumbledore</em>
+  </p>
+
+  <!-- Choose a House -->
+  <div style="margin-top:40px;">
+    <p style="font-size:16px; font-style:italic; color:var(--hp-parchment-dk); margin-bottom:20px;">
+      Select your house:
+    </p>
+    <div class="house-choice-grid">
+      @foreach (var house in new[] { "Gryffindor", "Slytherin", "Hufflepuff", "Ravenclaw" })
+      {
+        var icons = new Dictionary<string,string> {
+          ["Gryffindor"]="🦁", ["Slytherin"]="🐍", ["Hufflepuff"]="🦡", ["Ravenclaw"]="🦅"
+        };
+        var traits = new Dictionary<string,string> {
+          ["Gryffindor"]="Brave · Chivalrous · Daring",
+          ["Slytherin"] ="Cunning · Ambitious · Resourceful",
+          ["Hufflepuff"]="Loyal · Patient · Hard-working",
+          ["Ravenclaw"] ="Wise · Creative · Witty"
+        };
+        <form asp-action="ChooseHouse" method="post" style="display:contents;">
+          @Html.AntiForgeryToken()
+          <input type="hidden" name="userId" value="@Model.UserId"/>
+          <input type="hidden" name="house"  value="@house"/>
+          <button type="submit" class="house-choice-btn @house.ToLower()">
+            <span class="choice-icon">@icons[house]</span>
+            <span class="choice-name">@house</span>
+            <span class="choice-traits">@traits[house]</span>
+          </button>
+        </form>
+      }
+    </div>
+
+    <!-- Divider -->
+    <div class="divider-or">or let the Hat decide</div>
+
+    <!-- Sorting Hat Random -->
+    <form asp-action="LetHatDecide" method="post">
+      @Html.AntiForgeryToken()
+      <input type="hidden" name="userId" value="@Model.UserId"/>
+      <button type="submit" class="hat-btn">
+        🎩 Let the Sorting Hat Choose
+      </button>
+    </form>
+  </div>
+</div>

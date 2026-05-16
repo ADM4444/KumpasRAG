@@ -1,0 +1,34 @@
+<!-- Views/Shared/_ChatbotWidget.cshtml -->
+<div class="chatbot-drawer" id="chatbotDrawer" role="dialog" aria-label="Harry Potter Oracle Chatbot">
+  <div class="chatbot-header">
+    <span class="chatbot-orb" aria-hidden="true">🔮</span>
+    <div class="chatbot-title-text">
+      <h4>The Wizarding Oracle</h4>
+      <p>Ask anything about the Harry Potter universe</p>
+    </div>
+    <button class="chatbot-close" onclick="toggleChatbot()" aria-label="Close chatbot">✕</button>
+  </div>
+
+  <div class="chatbot-messages" id="chatbotMessages">
+    <div class="bot-msg">
+      Welcome, young witch or wizard! ⚡ I am the Wizarding Oracle — keeper of all knowledge
+      from the world of Harry Potter. Ask me anything about the books, the lore, the spells,
+      or the characters. What brings you to the Restricted Section today?
+    </div>
+  </div>
+
+  <div class="chatbot-input-row">
+    <input
+      type="text"
+      class="chatbot-input"
+      id="chatbotInput"
+      placeholder="Ask the Oracle..."
+      maxlength="1000"
+      autocomplete="off"
+      onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); sendChatbotMessage(); }"
+    />
+    <button class="chatbot-send" onclick="sendChatbotMessage()" aria-label="Send">
+      ✦
+    </button>
+  </div>
+</div>

@@ -1,0 +1,193 @@
+@* Views/Chat/House.cshtml *@
+@model Kumpas.Models.ViewModels.ChatViewModel
+@inject IConfiguration Configuration
+@{
+  ViewData["Title"] = Model.HouseInfo.Name + " Common Room";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+
+  var houseLower = Model.House.ToString().ToLower();
+  var houseIcons = new Dictionary<Kumpas.Models.House, string> {
+    [Kumpas.Models.House.Gryffindor] = "🦁",
+    [Kumpas.Models.House.Slytherin]  = "🐍",
+    [Kumpas.Models.House.Hufflepuff] = "🦡",
+    [Kumpas.Models.House.Ravenclaw]  = "🦅",
+  };
+}
+
+<div class="chat-container">
+
+    <!-- Sidebar: members -->
+    <aside class="chat-sidebar">
+        <div class="sidebar-title">House Members</div>
+        @foreach (var member in Model.OnlineMembers.Take(30))
+    {
+        <div class="member-item">
+            <span class="member-dot"></span>
+            <span>@member.DisplayName</span>
+        </div>
+    }
+    </aside>
+
+    <!-- Main chat area -->
+    <main class="chat-main">
+        <div class="chat-room-header">
+            <h1 class="house-room-title @houseLower">
+                <span>@houseIcons[Model.House]</span>
+                <span>@Model.HouseInfo.Name Common Room</span>
+            </h1>
+            <p style="font-size:14px; font-style:italic; color:rgba(245,230,200,0.5); margin-top:4px;">
+                @Model.HouseInfo.Traits
+            </p>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            @foreach (var msg in Model.RecentMessages)
+      {
+        var isMe = msg.UserId == Model.CurrentUser.Id;
+            <div class="chat-msg @(isMe ? "chat-msg-mine" : "")">
+                <div class="msg-avatar">@msg.DisplayName[0]</div>
+                <div>
+                    @if (!isMe)
+            {
+                    <div class="msg-name">@msg.DisplayName</div>
+            }
+                    <div class="msg-bubble">@msg.Content</div>
+                    <div class="msg-time">@msg.CreatedAt.ToString("h:mm tt")</div>
+                </div>
+            </div>
+      }
+        </div>
+
+        <div class="chat-input-row">
+            <textarea class="chat-input"
+                      id="chatInput"
+                      placeholder="Speak, wizard... (Enter to send)"
+                      maxlength="2000"
+                      rows="1"
+                      onkeydown="handleChatKey(event)"
+                      oninput="autoResize(this)"></textarea>
+            <button class="chat-send-btn" onclick="sendMessage()" aria-label="Send message">✦</button>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+  // ── Config ─────────────────────────────────────────────────
+  const CURRENT_HOUSE   = '@Model.House';
+  const CURRENT_USER_ID = '@Model.CurrentUser.Id';
+  const SUPABASE_URL = '@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+    Configuration["Supabase:Url"] ?? ""))';
+
+const SUPABASE_KEY = '@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+    Configuration["Supabase:AnonKey"] ?? ""))';
+
+  const messagesEl = document.getElementById('chatMessages');
+
+  // ── Scroll to bottom on load ────────────────────────────────
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+
+  // ── Send via REST (fallback for non-realtime) ───────────────
+  async function sendMessage() {
+    const input   = document.getElementById('chatInput');
+    const content = input.value.trim();
+    if (!content) return;
+
+    input.value = '';
+    autoResize(input);
+
+    try {
+      const resp = await fetch('/Chat/PostMessage', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'RequestVerificationToken': getAntiForgeryToken(),
+        },
+        body: JSON.stringify({ content, house: CURRENT_HOUSE }),
+      });
+
+      if (!resp.ok) {
+        const err = await resp.json();
+        alert(err.error ?? 'Failed to send message.');
+        return;
+      }
+
+      const msg = await resp.json();
+      appendMessage(msg, true);
+    } catch {
+      alert('A jinx is blocking your message. Try again.');
+    }
+  }
+
+  function appendMessage(msg, isMe) {
+    const div = document.createElement('div');
+    div.className = 'chat-msg' + (isMe ? ' chat-msg-mine' : '');
+
+    const initial = (msg.displayName || msg.username || '?')[0].toUpperCase();
+    const time    = new Date(msg.createdAt).toLocaleTimeString([], { hour:'numeric', minute:'2-digit' });
+    const content = escapeHtml(msg.content);
+    const name    = escapeHtml(msg.displayName || msg.username || 'Unknown');
+
+    div.innerHTML = `
+      <div class="msg-avatar">${initial}</div>
+      <div>
+        ${!isMe ? `<div class="msg-name">${name}</div>` : ''}
+        <div class="msg-bubble">${content}</div>
+        <div class="msg-time">${time}</div>
+      </div>
+    `;
+    messagesEl.appendChild(div);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  // ── Supabase Realtime subscription ─────────────────────────
+  // NOTE: Requires Supabase JS client loaded. For simplicity,
+  // load via CDN in production:
+  // <script src="https://cdn.jsdelivr.net/npm/@@supabase/supabase-js@2/dist/umd/supabase.js">
+  //
+  // Then uncomment:
+  //
+  // const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  // const channel = supabase.channel('house-' + CURRENT_HOUSE)
+  //   .on('postgres_changes', {
+  //       event: 'INSERT',
+  //       schema: 'public',
+  //       table: 'house_messages',
+  //       filter: `house=eq.${CURRENT_HOUSE}`
+  //   }, payload => {
+  //     const msg = payload.new;
+  //     const isMe = msg.user_id === CURRENT_USER_ID;
+  //     // We already added our own, skip
+  //     if (isMe) return;
+  //     appendMessage({
+  //       content: msg.content,
+  //       displayName: 'Member',  // fetch from profile or pass in
+  //       createdAt: msg.created_at,
+  //     }, false);
+  //   })
+  //   .subscribe();
+
+  // ── Keyboard & textarea utils ──────────────────────────────
+  function handleChatKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  }
+
+  function getAntiForgeryToken() {
+    return document.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
+  }
+
+  function escapeHtml(str) {
+    const d = document.createElement('div');
+    d.appendChild(document.createTextNode(str));
+    return d.innerHTML;
+  }
+    </script>
+}

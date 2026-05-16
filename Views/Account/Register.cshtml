@@ -1,0 +1,65 @@
+@* Views/Account/Register.cshtml *@
+@model Kumpas.Models.ViewModels.RegisterViewModel
+@{
+  ViewData["Title"] = "Join Hogwarts";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="min-height:calc(100vh - 68px); display:flex; align-items:center; justify-content:center; padding:40px 16px;">
+  <div style="width:100%; max-width:460px;">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div style="font-size:48px;">🦉</div>
+      <h1 class="section-title" style="font-size:28px; margin-bottom:4px;">Enroll at Hogwarts</h1>
+      <p class="section-subtitle" style="margin-bottom:0;">Your journey in the wizarding world begins here</p>
+    </div>
+
+    <div class="parchment-card" style="padding:32px;">
+      <div asp-validation-summary="ModelOnly" class="validation-summary-errors" style="margin-bottom:20px;"></div>
+
+      <form asp-controller="Account" asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="hp-form-group">
+          <label asp-for="Username" class="hp-label">Wizard Name</label>
+          <input asp-for="Username" class="hp-input" placeholder="e.g. harry_potter" autocomplete="username"/>
+          <span asp-validation-for="Username" class="text-danger"></span>
+        </div>
+
+        <div class="hp-form-group">
+          <label asp-for="DisplayName" class="hp-label">Full Name</label>
+          <input asp-for="DisplayName" class="hp-input" placeholder="Harry James Potter" autocomplete="name"/>
+          <span asp-validation-for="DisplayName" class="text-danger"></span>
+        </div>
+
+        <div class="hp-form-group">
+          <label asp-for="Email" class="hp-label">Owl Post (Email)</label>
+          <input asp-for="Email" class="hp-input" placeholder="you@hogwarts.edu" autocomplete="email"/>
+          <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="hp-form-group">
+          <label asp-for="Password" class="hp-label">Incantation (Password)</label>
+          <input asp-for="Password" class="hp-input" placeholder="At least 8 characters" type="password" autocomplete="new-password"/>
+          <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="hp-form-group" style="margin-bottom:28px;">
+          <label asp-for="ConfirmPassword" class="hp-label">Confirm Incantation</label>
+          <input asp-for="ConfirmPassword" class="hp-input" placeholder="Repeat your password" type="password" autocomplete="new-password"/>
+          <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="hp-btn-submit">Enroll at Hogwarts</button>
+      </form>
+
+      <p style="text-align:center; margin-top:20px; font-size:14px; font-style:italic; color:#6b4c1e;">
+        Already a student?
+        <a href="/Account/Login" style="color:var(--hp-border); text-decoration:underline;">Enter the castle</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}

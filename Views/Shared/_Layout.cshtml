@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>@(ViewData["Title"] ?? "KUMPAS") — The Wizarding Web</title>
+
+  <!-- HP Fonts: MedievalSharp for titles, Crimson Text for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="~/css/hp-theme.css"/>
+  @RenderSection("Styles", required: false)
+</head>
+<body class="hp-body">
+
+  <!-- Floating magical particles -->
+  <div class="particles" aria-hidden="true">
+    @for (int i = 0; i < 20; i++)
+    {
+      <span class="particle" style="--delay:@(i * 0.3)s; --x:@(Random.Shared.Next(100))vw; --size:@(Random.Shared.Next(3,8))px"></span>
+    }
+  </div>
+
+  <!-- Top Navbar -->
+  <nav class="hp-nav">
+    <div class="hp-nav-inner">
+      <a href="/" class="hp-logo">
+        <span class="logo-crest">⚡</span>
+        <span class="logo-text">KUMPAS</span>
+      </a>
+
+      <div class="hp-nav-links">
+        <a href="/" class="nav-link">The Great Hall</a>
+
+        @if (Model is Kumpas.Models.AppUser user && user != null)
+        {
+          @if (user.IsSorted)
+          {
+            <a href="/Chat/House" class="nav-link house-link @user.House?.ToString().ToLower()">
+              @user.House Common Room
+            </a>
+          }
+          <div class="nav-user">
+            @if (user.House.HasValue)
+            {
+              <span class="house-badge @user.House.ToString().ToLower()">@user.House</span>
+            }
+            <span class="nav-username">@user.DisplayName</span>
+            <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline">
+              @Html.AntiForgeryToken()
+              <button type="submit" class="btn-ghost">Disapparate</button>
+            </form>
+          </div>
+        }
+        else
+        {
+          <a href="/Account/Login"    class="btn-ghost">Enter the Castle</a>
+          <a href="/Account/Register" class="btn-primary">Join Hogwarts</a>
+        }
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="hp-main">
+    @RenderBody()
+  </main>
+
+  <!-- Floating Chatbot Button (always visible) -->
+  <div class="chatbot-fab" id="chatbotFab">
+    <button class="fab-btn" onclick="toggleChatbot()" aria-label="Open Harry Potter Chatbot">
+      <span class="fab-icon">🔮</span>
+      <span class="fab-label">Ask the Oracle</span>
+    </button>
+  </div>
+
+  <!-- Chatbot Widget Drawer -->
+  @await Html.PartialAsync("_ChatbotWidget")
+
+  <!-- Footer -->
+  <footer class="hp-footer">
+    <p class="footer-text">
+      <span class="footer-crest">☆</span>
+      Mischief Managed — KUMPAS &copy; @DateTime.Now.Year
+      <span class="footer-crest">☆</span>
+    </p>
+  </footer>
+
+  <script src="~/js/chatbot.js"></script>
+  @RenderSection("Scripts", required: false)
+</body>
+</html>

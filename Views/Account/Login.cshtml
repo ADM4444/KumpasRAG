@@ -1,0 +1,48 @@
+@* Views/Account/Login.cshtml *@
+@model Kumpas.Models.ViewModels.LoginViewModel
+@{
+  ViewData["Title"] = "Enter the Castle";
+  Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="min-height:calc(100vh - 68px); display:flex; align-items:center; justify-content:center; padding:40px 16px;">
+  <div style="width:100%; max-width:420px;">
+    <div style="text-align:center; margin-bottom:32px;">
+      <div style="font-size:48px;">🏰</div>
+      <h1 class="section-title" style="font-size:28px; margin-bottom:4px;">Enter the Castle</h1>
+      <p class="section-subtitle" style="margin-bottom:0;">The gates await, young wizard</p>
+    </div>
+
+    <div class="parchment-card" style="padding:32px;">
+      <div asp-validation-summary="ModelOnly" class="validation-summary-errors" style="margin-bottom:20px;"></div>
+
+      <form asp-controller="Account" asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ReturnUrl"/>
+
+        <div class="hp-form-group">
+          <label asp-for="Email" class="hp-label">Owl Post (Email)</label>
+          <input asp-for="Email" class="hp-input" placeholder="you@hogwarts.edu" autocomplete="email" autofocus/>
+          <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="hp-form-group" style="margin-bottom:28px;">
+          <label asp-for="Password" class="hp-label">Incantation (Password)</label>
+          <input asp-for="Password" class="hp-input" placeholder="Your password" type="password" autocomplete="current-password"/>
+          <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="hp-btn-submit">Alohomora!</button>
+      </form>
+
+      <p style="text-align:center; margin-top:20px; font-size:14px; font-style:italic; color:#6b4c1e;">
+        New to Hogwarts?
+        <a href="/Account/Register" style="color:var(--hp-border); text-decoration:underline;">Enroll now</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+@section Scripts {
+  <partial name="_ValidationScriptsPartial"/>
+}
